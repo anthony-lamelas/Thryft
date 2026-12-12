@@ -1,3 +1,7 @@
+# Demo data only: never run against production (wipes data and creates
+# accounts with well-known passwords).
+abort "db/seeds.rb is for development/test only" unless Rails.env.development? || Rails.env.test?
+
 # Clear existing data
 puts "Clearing existing data..."
 Message.destroy_all

@@ -70,7 +70,9 @@ class ConversationsController < ApplicationController
   end
 
   def show
-    @conversation = Conversation.find(params[:id])
+    @conversation = Conversation.where(buyer: current_user)
+                                .or(Conversation.where(seller: current_user))
+                                .find(params[:id])
 
     # Mark other user's messages as read when viewing conversation
     @conversation.messages

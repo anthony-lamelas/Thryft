@@ -16,7 +16,9 @@ class MessagesController < ApplicationController
   private
 
   def set_conversation
-    @conversation = Conversation.find(params[:conversation_id])
+    @conversation = Conversation.where(buyer: current_user)
+                                .or(Conversation.where(seller: current_user))
+                                .find(params[:conversation_id])
   end
 
   def message_params

@@ -20,6 +20,8 @@ class User < ApplicationRecord
 
   def can_delete_user?(target_user)
     return false unless moderator?
+    # Only admins can delete admins
+    return admin? if target_user.admin?
     # Moderators can delete non-moderators
     return true unless target_user.moderator?
     # Only admins can delete other moderators
