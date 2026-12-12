@@ -33,5 +33,12 @@ RSpec.describe "Conversations", type: :request do
       get conversation_path(conversation)
       expect(response).to have_http_status(:success)
     end
+
+    it "returns 404 for a conversation the user is not part of" do
+      third_user = User.create!(email: 'third@example.com', password: 'password')
+      conversation = Conversation.create!(buyer: third_user, seller: other_user, listing: listing)
+      get conversation_path(conversation)
+      expect(response).to have_http_status(:not_found)
+    end
   end
 end

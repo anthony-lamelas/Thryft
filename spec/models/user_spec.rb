@@ -79,6 +79,11 @@ RSpec.describe User, type: :model do
       it "cannot delete admin moderators" do
         expect(moderator.can_delete_user?(admin_moderator)).to be false
       end
+
+      it "cannot delete admins without the moderator flag" do
+        admin_only = User.create!(email: 'adminonly@example.com', password: 'password123', is_admin: true)
+        expect(moderator.can_delete_user?(admin_only)).to be false
+      end
     end
 
     context "when user is an admin moderator" do

@@ -28,5 +28,16 @@ RSpec.describe "Messages", type: :request do
       }.not_to change(Message, :count)
       expect(response).to have_http_status(:unprocessable_entity)
     end
+
+    it "does not allow posting to a conversation the user is not part of" do
+      third_user = User.create!(email: 'third@example.com', password: 'password')
+      foreign_conversation = Conversation.create!(buyer: third_user, seller: other_user, listing: listing)
+      expect {
+        post conversation_messages_path(conversation_id: foreign_conversation.id), params: {
+          message: { content: "Injected" }
+        }
+      }.not_to change(Message, :count)
+      expect(response).to have_http_status(:not_found)
+    end
   end
 end
